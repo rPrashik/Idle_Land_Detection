@@ -1,0 +1,42 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+credentials
+credentials/
+credentials*.json
+client_secret*.json
+service-account*.json
+service_account*.json
+application_default_credentials.json
+.config/earthengine/
+secrets/
+*.pem
+*.key
+*.p12
+
+# Python environments and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+
+# Imagery, datasets and model artifacts
+data/
+imagery/
+datasets/
+checkpoints/
+artifacts/
+*.tif
+*.tiff
+*.jp2
+*.SAFE/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
