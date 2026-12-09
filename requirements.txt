@@ -1,0 +1,6 @@
+.
+streamlit>=1.67,<2
+folium>=0.19,<1
+pillow>=10,<14
+pystac>=1.10,<2
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64"
