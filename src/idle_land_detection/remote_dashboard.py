@@ -24,16 +24,9 @@ def prediction_form(form_id: str) -> PredictionRequest | None:
     return None
 
 
-def show_remote_prediction() -> None:
+def show_remote_prediction(jobs: RemoteJobs) -> None:
     st.title("Remote U-Net prediction")
     st.caption("One 256 × 256 Sentinel-2 tile. Colab processes requests manually through Google Drive.")
-    try:
-        jobs = RemoteJobs.configured()
-        jobs.initialize()
-    except (OSError, ValueError) as exc:
-        st.warning(str(exc) if isinstance(exc, ValueError) else "The shared job folder is unavailable.")
-        return
-
     request = prediction_form("remote_request")
     if request is not None:
         try:

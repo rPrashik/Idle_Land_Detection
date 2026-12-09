@@ -2,7 +2,6 @@
 
 import json
 import logging
-import os
 from base64 import b64encode
 from pathlib import Path
 
@@ -185,9 +184,12 @@ def show_workbench(root: Path) -> None:
         with account.popover("Account"):
             st.caption("Local session")
 
+    jobs = RemoteJobs.available()
+    modes = ("Direct CPU", "Colab / Drive") if jobs is not None else ("Direct CPU",)
+    if st.session_state.get("workbench_workflow") not in modes:
+        st.session_state["workbench_workflow"] = modes[0]
     with st.sidebar:
-        mode = st.radio("Prediction workflow", ("Direct CPU", "Colab / Drive"),
-                        index=int(bool(os.getenv("IDLE_REMOTE_JOBS_DIR"))))
+        mode = st.radio("Prediction workflow", modes, key="workbench_workflow")
         st.subheader("Selected area")
         latitude = st.number_input("Latitude", -80.0, 84.0, step=0.000001, format="%.6f",
                                    key="selection_latitude", on_change=_coordinate_changed)
@@ -231,9 +233,7 @@ def show_workbench(root: Path) -> None:
                 else:
                     result, files = entry
                     read = files.__getitem__
-        else:
-            jobs = RemoteJobs.configured()
-            jobs.initialize()
+        elif jobs is not None:
             if submitted:
                 st.session_state["workbench_job"] = jobs.submit(request)
                 st.success("Request queued. Process the job in the Colab notebook.")

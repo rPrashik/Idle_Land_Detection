@@ -1,6 +1,5 @@
 """Local Streamlit entry point. Run with python -m streamlit run dashboard_app.py."""
 import json
-import os
 from dataclasses import asdict
 from html import escape
 from pathlib import Path
@@ -8,23 +7,31 @@ from pathlib import Path
 import folium
 import streamlit as st
 
+from idle_land_detection.remote_jobs import RemoteJobs
+
 ROOT = Path(__file__).resolve().parent
 BASELINE = ROOT / "artifacts" / "phase8"
 HISTORY = ROOT / "artifacts" / "phase9"
 
 st.set_page_config(page_title="Satellite land monitoring", layout="wide")
-workflows = ["Direct U-Net prediction", "Remote U-Net prediction", "Saved monitoring"]
-mode = st.sidebar.radio("Workflow", workflows, index=1 if os.getenv("IDLE_REMOTE_JOBS_DIR") else 0)
+jobs = RemoteJobs.available()
+workflows = ["Direct U-Net prediction"]
+if jobs is not None:
+    workflows.append("Remote U-Net prediction")
+workflows.append("Saved monitoring")
+if st.session_state.get("legacy_workflow") not in workflows:
+    st.session_state["legacy_workflow"] = workflows[0]
+mode = st.sidebar.radio("Workflow", workflows, key="legacy_workflow")
 if mode == "Direct U-Net prediction":
     from idle_land_detection.direct_dashboard import show_direct_prediction
 
     show_direct_prediction(ROOT / "checkpoints" / "idle_land_unet.pth")
     st.stop()
 
-if mode == "Remote U-Net prediction":
+if mode == "Remote U-Net prediction" and jobs is not None:
     from idle_land_detection.remote_dashboard import show_remote_prediction
 
-    show_remote_prediction()
+    show_remote_prediction(jobs)
     st.stop()
 
 try:

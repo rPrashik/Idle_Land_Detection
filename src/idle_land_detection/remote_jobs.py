@@ -69,6 +69,23 @@ class RemoteJobs:
             raise ValueError("Set IDLE_REMOTE_JOBS_DIR to the shared remote_jobs folder.")
         return cls(Path(path), int(os.environ.get("IDLE_REMOTE_EXPIRY_SECONDS", "3600")))
 
+    @classmethod
+    def available(cls) -> "RemoteJobs | None":
+        """Return an initialized shared queue only when usable on this server."""
+        path = os.environ.get("IDLE_REMOTE_JOBS_DIR", "").strip()
+        if not path or not Path(path).is_absolute():
+            return None
+        try:
+            jobs = cls(Path(path), int(os.environ.get("IDLE_REMOTE_EXPIRY_SECONDS", "3600")))
+            for name in (*STATES, "results"):
+                directory = jobs.root / name
+                if (directory.is_symlink() or not directory.is_dir()
+                        or not os.access(directory, os.R_OK | os.X_OK)):
+                    return None
+            return jobs if os.access(jobs.root / "requests", os.W_OK) else None
+        except (OSError, ValueError, RuntimeError):
+            return None
+
     def initialize(self) -> None:
         if not self.root.parent.is_dir():
             raise ValueError("The configured Google Drive project folder is unavailable.")
