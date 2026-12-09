@@ -1,0 +1,19 @@
+html, body, #map { margin: 0; width: 100%; height: 620px; background: #111b26; color: #e5edf5; }
+body:fullscreen, body:fullscreen #map { height: 100vh; }
+#map { border: 1px solid #35485b; border-radius: 4px; box-sizing: border-box; }
+#toolbar { position: absolute; z-index: 1000; top: 12px; left: 12px; display: grid;
+  border: 1px solid #40546a; border-radius: 4px; overflow: hidden; }
+#toolbar button { background: #172633; color: #e8f4f9; border: 0; border-bottom: 1px solid #34495a;
+  width: 34px; height: 34px; font: 19px system-ui; cursor: pointer; }
+#toolbar button:last-child { border-bottom: 0; }
+#toolbar button:hover, #toolbar button[aria-pressed="true"] { background: #285251; color: #91f9e9; }
+#toolbar button:focus-visible { outline: 2px solid #75e0d0; outline-offset: -3px; }
+#toolbar button:disabled { color: #7f8c96; cursor: default; }
+#map-hint { position: absolute; z-index: 999; bottom: 28px; left: 12px; max-width: calc(100% - 42px);
+  background: #111b26; border: 1px solid #35485b; border-radius: 3px; padding: 6px 9px; font: 12px system-ui; }
+.selection-marker { background: #122635; color: #86f6e4; border: 2px solid #61d7cd;
+  border-radius: 50%; text-align: center; line-height: 17px; font-size: 17px; box-shadow: 0 0 0 2px #111b26; }
+.leaflet-tooltip.tile-label { background: #172633; color: #9df3e6; border: 1px solid #40546a;
+  padding: 3px 7px; box-shadow: none; }
+.leaflet-control-layers { background: #172633; color: #e5edf5; border-color: #40546a !important; }
+.leaflet-control-layers-toggle { filter: invert(.75); }
